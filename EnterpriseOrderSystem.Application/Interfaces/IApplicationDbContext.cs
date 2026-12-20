@@ -1,18 +1,18 @@
-﻿using EnterpriseOrderSystem.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿    using EnterpriseOrderSystem.Domain.Entities;
+    using Microsoft.EntityFrameworkCore;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using System.Threading.Tasks;
 
-namespace EnterpriseOrderSystem.Application.Interfaces
-{
-    public interface IApplicationDbContext
+    namespace EnterpriseOrderSystem.Application.Interfaces
     {
-        DbSet<RefreshToken> RefreshTokens { get; }
-        DbSet<User> Users { get; }
+        public interface IApplicationDbContext
+        {
+            DbSet<RefreshToken> RefreshTokens { get; }
+            DbSet<User> Users { get; }
 
-        Task<int> SaveChangesAsync(CancellationToken cancellationToken);
+            Task<int> SaveChangesAsync(CancellationToken cancellationToken);
+        }
     }
-}
